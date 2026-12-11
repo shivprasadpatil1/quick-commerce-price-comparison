@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, Query, Depends, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -25,9 +27,16 @@ async def security_headers(request: Request, call_next):
     resp.headers["X-Frame-Options"] = "DENY"
     return resp
 
+FRONTEND_URL = os.getenv("FRONTEND_URL", "")
+_allowed_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+if FRONTEND_URL:
+    _allowed_origins.append(FRONTEND_URL)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=_allowed_origins,
+    # Vercel par deploy hua frontend (koi bhi *.vercel.app URL) bhi API use kar sake
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
