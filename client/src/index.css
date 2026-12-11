@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* v2 tokens live in App.css. This file only resets the Vite defaults. */
+body { margin: 0; }
+#root { min-height: 100vh; }
