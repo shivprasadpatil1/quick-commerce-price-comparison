@@ -364,10 +364,17 @@ export default function App() {
       </div></div>
 
       <div className="wrap">
-        {/* Top-level section tabs */}
-        <div className="tabs">
-          <button className={!isMarketView ? 'on' : ''} onClick={() => setView('home')}>Price Compare · Task 1</button>
-          <button className={isMarketView ? 'on' : ''} onClick={() => setView('market')}>Marketplace · Task 2</button>
+        {/* Sticky nav bar — upar, header ke neeche */}
+        <div className="nav-bar">
+          <div className="tabs">
+            <button className={!isMarketView ? 'on' : ''} onClick={() => setView('home')}>Price Compare</button>
+            <button className={view === 'market' || view === 'mdetail' ? 'on' : ''} onClick={() => setView('market')}>Marketplace</button>
+            <button className={view === 'cart' || view === 'checkout' ? 'on' : ''} onClick={() => setView('cart')}>Cart &amp; Checkout</button>
+            <button className={view === 'orders' ? 'on' : ''} onClick={() => setView('orders')}>My Orders</button>
+            <button className={view === 'vendor' ? 'on' : ''} onClick={() => setView('vendor')}>Vendor Dashboard</button>
+            <button className={view === 'admin' ? 'on' : ''} onClick={() => setView('admin')}>Admin Dashboard</button>
+            <button className={view === 'auth' ? 'on' : ''} onClick={() => setView('auth')}>Login / Register</button>
+          </div>
         </div>
 
         {error && <div className="err">{error}</div>}
@@ -773,18 +780,6 @@ export default function App() {
           </>
         )}
 
-        {/* Marketplace sub-nav (visible on Task 2 views) */}
-        {isMarketView && (
-          <div className="tabs" style={{ marginTop: 28 }}>
-            <button className={view === 'market' ? 'on' : ''} onClick={() => setView('market')}>Marketplace</button>
-            <button className={view === 'mdetail' ? 'on' : ''} onClick={() => setView('market')}>Product Detail</button>
-            <button className={view === 'cart' || view === 'checkout' ? 'on' : ''} onClick={() => setView('cart')}>Cart &amp; Checkout</button>
-            <button className={view === 'orders' ? 'on' : ''} onClick={() => setView('orders')}>My Orders</button>
-            <button className={view === 'vendor' ? 'on' : ''} onClick={() => setView('vendor')}>Vendor Dashboard</button>
-            <button className={view === 'admin' ? 'on' : ''} onClick={() => setView('admin')}>Admin Dashboard</button>
-            <button className={view === 'auth' ? 'on' : ''} onClick={() => setView('auth')}>Login / Register</button>
-          </div>
-        )}
       </div>
     </div>
   )
